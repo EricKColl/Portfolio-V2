@@ -24,12 +24,47 @@ export default function Cursor() {
     let rx = -100;
     let ry = -100;
     let raf = 0;
+    let looping = false;
+    let suspended = false;
+    let last = 0;
+    let hoverEl: Element | null = null;
+
+    // El punto va pegado al puntero (sin retardo); el anillo lo sigue con un suavizado por tiempo,
+    // así no se queda atrás aunque el navegador pierda fotogramas. El bucle se apaga en reposo.
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const k = 1 - Math.exp(-dt * 26);
+      rx += (x - rx) * k;
+      ry += (y - ry) * k;
+      ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+      if (Math.abs(x - rx) < 0.1 && Math.abs(y - ry) < 0.1) {
+        looping = false;
+        return;
+      }
+      raf = window.requestAnimationFrame(loop);
+    };
+    const kick = () => {
+      if (looping || suspended) return;
+      looping = true;
+      last = performance.now();
+      raf = window.requestAnimationFrame(loop);
+    };
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
       x = e.clientX;
       y = e.clientY;
-      dot.style.transform = `translate(${x}px, ${y}px)`;
-      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+      if (rx < -50) {
+        rx = x;
+        ry = y;
+      }
+      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      kick();
+      const target = e.target as Element | null;
+      if (target === hoverEl) return;
+      hoverEl = target;
+      const el = (target as HTMLElement | null)?.closest?.<HTMLElement>(
         "a, button, [data-cursor], input, select, textarea, summary",
       );
       const text = el?.dataset.cursor ?? "";
@@ -48,20 +83,14 @@ export default function Cursor() {
       ring.style.opacity = "1";
     };
 
-    const loop = () => {
-      rx += (x - rx) * 0.24;
-      ry += (y - ry) * 0.24;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      raf = window.requestAnimationFrame(loop);
-    };
-
     // Con un caso de estudio abierto (iframe a pantalla completa) el cursor propio se suspende:
     // los eventos del puntero ya no llegan a esta página y se vería congelado con el nativo oculto.
     const sync = () => {
-      const suspended = document.body.classList.contains("case-study-open");
+      suspended = document.body.classList.contains("case-study-open");
       html.classList.toggle("has-custom-cursor", !suspended);
       window.cancelAnimationFrame(raf);
-      if (!suspended) raf = window.requestAnimationFrame(loop);
+      looping = false;
+      if (!suspended) kick();
     };
     sync();
     const observer = new MutationObserver(sync);
