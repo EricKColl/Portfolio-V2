@@ -16,7 +16,7 @@ export type Project = {
   githubUrl: string;
   liveUrl?: string;
   slug: string;
-  accent: "ember" | "cyan" | "orange" | "crimson" | "blue" | "gold" | "violet" | "magenta";
+  accent: "ember" | "cyan" | "blue" | "gold" | "violet" | "magenta";
   featured?: boolean;
   status?: string;
   mode: "phases" | "experience";
@@ -85,46 +85,6 @@ export const projects: Project[] = [
   },
   {
     number: "03",
-    title: "Equipo Basket",
-    kicker: "Web, móvil y notificaciones push",
-    description:
-      "Una plantilla de baloncesto que creció en cuatro entregas: SPA en Angular, base de datos en la nube en tiempo real, app móvil en React Native y notificaciones push en web y Android.",
-    technologies: ["Angular", "Firebase", "React Native", "Node.js"],
-    githubUrl: "https://github.com/EricKColl/FP.451-Producto4",
-    slug: "equipo-basket",
-    accent: "orange",
-    mode: "phases",
-    coverImage: assetPath("/equipo-basket/cover.webp"),
-    coverAlt: "Equipo Basket: ficha de Kobe Bryant junto a la plantilla con buscador y filtros",
-    phases: [
-      { number: "01", label: "Producto 1", title: "SPA en Angular", src: assetPath("/equipo-basket/fase-1.html") },
-      { number: "02", label: "Producto 2", title: "Firestore en tiempo real", src: assetPath("/equipo-basket/fase-2.html") },
-      { number: "03", label: "Producto 3", title: "App móvil", src: assetPath("/equipo-basket/fase-3.html") },
-      { number: "04", label: "Producto 4", title: "Notificaciones push", src: assetPath("/equipo-basket/fase-4.html") },
-    ],
-  },
-  {
-    number: "04",
-    title: "Biblioteca",
-    kicker: "Backend Java con Spring Boot",
-    description:
-      "Gestión de una biblioteca de principio a fin: MVC con Spring Data JPA y MariaDB, seguridad por roles con Spring Security y una API REST con token JWT, documentada con Swagger y probada en cada pull request.",
-    technologies: ["Java", "Spring Boot", "MariaDB", "JWT"],
-    githubUrl: "https://github.com/EricKColl/FP.449-Producto4",
-    slug: "biblioteca",
-    accent: "crimson",
-    mode: "phases",
-    coverImage: assetPath("/biblioteca/cover.webp"),
-    coverAlt: "Panel del administrador de la Biblioteca BackLord con préstamos, reservas y actividad",
-    phases: [
-      { number: "01", label: "Producto 1", title: "Base Spring Boot", src: assetPath("/biblioteca/fase-1.html") },
-      { number: "02", label: "Producto 2", title: "MVC y JPA", src: assetPath("/biblioteca/fase-2.html") },
-      { number: "03", label: "Producto 3", title: "Seguridad y roles", src: assetPath("/biblioteca/fase-3.html") },
-      { number: "04", label: "Producto 4", title: "API REST", src: assetPath("/biblioteca/fase-4.html") },
-    ],
-  },
-  {
-    number: "05",
     title: "JobConnect",
     kicker: "Plataforma full-stack de empleo",
     description:
@@ -144,7 +104,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    number: "06",
+    number: "04",
     title: "ReparaYa",
     kicker: "Gestión integral de incidencias",
     description:
@@ -164,7 +124,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    number: "07",
+    number: "05",
     title: "Online Store",
     kicker: "Aplicación de escritorio Java",
     description:
@@ -185,7 +145,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    number: "08",
+    number: "06",
     title: "TrendTech",
     kicker: "Experiencia web inmersiva 3D",
     description:
