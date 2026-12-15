@@ -113,9 +113,6 @@ export default function Hero() {
 
         <div className="hero-visual">
           <div className="portrait-stage">
-            <span className="portrait-aura" aria-hidden="true" />
-            <span className="portrait-halo portrait-halo-1" aria-hidden="true"><i /></span>
-            <span className="portrait-halo portrait-halo-2" aria-hidden="true"><i /></span>
             <Tilt className="portrait-card" max={10}>
               <span className="portrait-ring" aria-hidden="true" />
               <div className="portrait-frame">
@@ -138,9 +135,6 @@ export default function Hero() {
                 <li style={{ ["--i" as string]: 3 }}>Java</li>
               </ul>
             </Tilt>
-            <div className="portrait-reflection" aria-hidden="true">
-              <img src={assetPath("/erick-coll-rodriguez.webp")} alt="" width="532" height="756" decoding="async" />
-            </div>
           </div>
         </div>
       </div>

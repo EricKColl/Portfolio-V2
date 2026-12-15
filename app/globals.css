@@ -132,6 +132,14 @@ kbd {
 }
 .skip-link:focus { transform: none; }
 
+/* Animaciones en pausa fuera de pantalla (ver PauseOffscreen) */
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
 /* ---------- Capas de fondo ---------- */
 .webgl-backdrop {
   position: fixed;
@@ -143,84 +151,6 @@ kbd {
   background: radial-gradient(1200px 700px at 15% 0%, rgba(34, 100, 255, 0.22), transparent 60%),
     radial-gradient(900px 600px at 100% 100%, rgba(120, 60, 255, 0.18), transparent 60%), var(--bg);
 }
-
-/* Capa ambiental: auroras, haces de neón y rejilla bajo el puntero */
-.ambient {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.aurora {
-  position: absolute;
-  width: 70vmax;
-  height: 26vmax;
-  border-radius: 50%;
-  filter: blur(70px);
-  mix-blend-mode: screen;
-  opacity: 0.16;
-}
-.aurora-a {
-  top: -8vmax;
-  left: -16vmax;
-  background: linear-gradient(100deg, transparent, var(--cy) 35%, var(--bl) 60%, transparent);
-  transform: rotate(-12deg);
-  animation: aurora-a 38s ease-in-out infinite alternate;
-}
-.aurora-b {
-  right: -20vmax;
-  bottom: -6vmax;
-  background: linear-gradient(100deg, transparent, var(--vi) 40%, var(--ma) 70%, transparent);
-  opacity: 0.12;
-  transform: rotate(14deg);
-  animation: aurora-b 46s ease-in-out infinite alternate;
-}
-@keyframes aurora-a {
-  to { transform: translate(18vw, 14vh) rotate(4deg) scale(1.15); }
-}
-@keyframes aurora-b {
-  to { transform: translate(-22vw, -12vh) rotate(-6deg) scale(1.1); }
-}
-.beam {
-  position: absolute;
-  top: var(--y);
-  left: 0;
-  width: 46vw;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(34, 229, 255, 0.0) 10%, rgba(34, 229, 255, 0.7) 70%, #fff 96%, transparent);
-  box-shadow: 0 0 12px rgba(34, 229, 255, 0.55);
-  opacity: 0;
-  transform: translateX(-60vw) rotate(-14deg);
-  animation: beam-pass var(--d) cubic-bezier(0.5, 0, 0.2, 1) infinite;
-  animation-delay: var(--w);
-}
-.beam-1 { --y: 22%; --d: 17s; --w: 3s; }
-.beam-2 { --y: 58%; --d: 23s; --w: 11s; background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.7) 70%, #fff 96%, transparent); box-shadow: 0 0 12px rgba(167, 139, 250, 0.55); }
-.beam-3 { --y: 84%; --d: 29s; --w: 19s; }
-@keyframes beam-pass {
-  0% { opacity: 0; transform: translateX(-60vw) rotate(-14deg); }
-  2% { opacity: 0.55; }
-  9% { opacity: 0.55; }
-  12%, 100% { opacity: 0; transform: translateX(130vw) rotate(-14deg); }
-}
-.lens {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 460px;
-  height: 460px;
-  border-radius: 50%;
-  background-image: radial-gradient(circle, rgba(150, 210, 255, 0.55) 1px, transparent 1.6px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
-  mask-image: radial-gradient(closest-side, #000, transparent);
-  opacity: 0;
-  transition: opacity 600ms ease;
-  will-change: transform;
-}
-.lens.is-on { opacity: 0.2; }
-body.case-study-open .ambient { visibility: hidden; }
 
 .noise {
   position: fixed;
@@ -253,6 +183,8 @@ body.case-study-open .ambient { visibility: hidden; }
   left: 0;
   pointer-events: none;
   display: none;
+  will-change: transform;
+  contain: layout style;
 }
 
 html.has-custom-cursor,
@@ -806,56 +738,6 @@ html.js .reveal.is-in {
   width: 100%;
   aspect-ratio: 532 / 756;
 }
-.portrait-aura {
-  position: absolute;
-  z-index: -2;
-  inset: -16% -34%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(79, 141, 255, 0.34), rgba(167, 139, 250, 0.16) 48%, rgba(34, 229, 255, 0.06) 66%, transparent 76%);
-  filter: blur(18px);
-  animation: aura-breathe 9s ease-in-out infinite;
-}
-@keyframes aura-breathe {
-  50% { transform: scale(1.08); opacity: 0.75; }
-}
-.portrait-halo {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 50%;
-  width: 150%;
-  aspect-ratio: 1;
-  border: 1px solid rgba(34, 229, 255, 0.2);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotateX(74deg) rotateZ(0deg);
-  animation: halo-spin 26s linear infinite;
-  pointer-events: none;
-}
-.portrait-halo i {
-  position: absolute;
-  top: -4px;
-  left: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 12px 3px var(--cy), 0 0 34px 8px rgba(34, 229, 255, 0.45);
-}
-.portrait-halo-2 {
-  width: 124%;
-  border-color: rgba(167, 139, 250, 0.22);
-  transform: translate(-50%, -50%) rotateX(78deg) rotateY(-14deg) rotateZ(0deg);
-  animation-name: halo-spin-2;
-  animation-duration: 34s;
-  animation-direction: reverse;
-}
-.portrait-halo-2 i { box-shadow: 0 0 12px 3px var(--vi), 0 0 34px 8px rgba(167, 139, 250, 0.45); }
-@keyframes halo-spin {
-  to { transform: translate(-50%, -50%) rotateX(74deg) rotateZ(360deg); }
-}
-@keyframes halo-spin-2 {
-  to { transform: translate(-50%, -50%) rotateX(78deg) rotateY(-14deg) rotateZ(360deg); }
-}
 .portrait-ring {
   position: absolute;
   inset: -2px;
@@ -887,7 +769,7 @@ html.js .reveal.is-in {
   overflow: hidden;
   border-radius: 28px;
   background: #050a16;
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 70px rgba(79, 141, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .portrait-frame img {
   display: block;
@@ -931,28 +813,6 @@ html.js .reveal.is-in {
   transition: opacity 300ms ease;
 }
 .portrait-card:hover .portrait-glare { opacity: 1; }
-.portrait-reflection {
-  position: absolute;
-  top: 100%;
-  left: 4%;
-  right: 4%;
-  height: 34%;
-  margin-top: 16px;
-  overflow: hidden;
-  border-radius: 28px 28px 0 0;
-  opacity: 0.26;
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 78%);
-  mask-image: linear-gradient(180deg, #000, transparent 78%);
-  pointer-events: none;
-}
-.portrait-reflection img {
-  display: block;
-  width: 100%;
-  height: auto;
-  transform: scaleY(-1);
-  filter: blur(2px) saturate(1.25);
-}
-
 .orbit-chips li {
   position: absolute;
   padding: 7px 14px;
@@ -2188,7 +2048,6 @@ html.js .reveal.is-in {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-visual { order: -1; }
   .portrait-stage { width: min(62%, 250px); }
-  .portrait-reflection { display: none; }
   .orbit-chips li:nth-child(1) { left: -8%; }
   .orbit-chips li:nth-child(2) { right: -8%; }
   .orbit-chips li:nth-child(3) { left: -6%; }
