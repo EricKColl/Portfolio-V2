@@ -6,6 +6,7 @@ import Experience from "./components/Experience";
 import Stack from "./components/Stack";
 import Contact from "./components/Contact";
 import WebGLBackdrop from "./components/fx/WebGLBackdrop";
+import Ambient from "./components/fx/Ambient";
 import Cursor from "./components/fx/Cursor";
 import ScrollProgress from "./components/fx/ScrollProgress";
 import Boot from "./components/fx/Boot";
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <WebGLBackdrop />
+      <Ambient />
       <div className="noise" aria-hidden="true" />
       <Cursor />
       <ScrollProgress />
