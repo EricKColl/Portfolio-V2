@@ -1,8 +1,10 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- Iconos WebP locales ya optimizados. */
 
 import { useEffect, useRef, useState } from "react";
 import Decode from "./fx/Decode";
 import Magnetic from "./fx/Magnetic";
+import { assetPath } from "../lib/asset-path";
 
 const email = "erickcollrodriguez@gmail.com";
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent("Contacto desde tu portfolio")}`;
@@ -55,14 +57,6 @@ function CopyIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="8" y="8" width="11" height="11" rx="2" />
       <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7.1 3.8 9.4 7a1.8 1.8 0 0 1-.2 2.3l-1.4 1.3a14.2 14.2 0 0 0 5.6 5.6l1.3-1.4a1.8 1.8 0 0 1 2.3-.2l3.2 2.3a1.8 1.8 0 0 1 .6 2.1l-.5 1.3a2.4 2.4 0 0 1-2.4 1.5C9.4 21.1 2.9 14.6 2.2 6.1A2.4 2.4 0 0 1 3.7 3.7L5 3.2a1.8 1.8 0 0 1 2.1.6Z" />
     </svg>
   );
 }
@@ -136,7 +130,7 @@ export default function Contact() {
       <div className="contact-routes" aria-label="Opciones de contacto">
         <Magnetic strength={0.16}>
           <a className="route" href="https://github.com/EricKColl" target="_blank" rel="noreferrer" data-cursor="GITHUB">
-            <span className="route-symbol" aria-hidden="true">↗</span>
+            <span className="route-symbol" aria-hidden="true"><img src={assetPath("/contact/github.webp")} alt="" width="38" height="38" decoding="async" /></span>
             <small>CÓDIGO Y PROYECTOS</small>
             <strong>Ver GitHub</strong>
           </a>
@@ -157,7 +151,7 @@ export default function Contact() {
               });
             }}
           >
-            <span className="route-symbol" aria-hidden="true">@</span>
+            <span className="route-symbol" aria-hidden="true"><img src={assetPath("/contact/email.webp")} alt="" width="38" height="38" decoding="async" /></span>
             <small>MENSAJE DIRECTO</small>
             <strong>Escríbeme</strong>
           </button>
@@ -181,7 +175,7 @@ export default function Contact() {
               }
             }}
           >
-            <span className="route-symbol" aria-hidden="true"><PhoneIcon /></span>
+            <span className="route-symbol" aria-hidden="true"><img src={assetPath("/contact/phone.webp")} alt="" width="38" height="38" decoding="async" /></span>
             <small>CONVERSACIÓN</small>
             <strong>Teléfono</strong>
           </button>

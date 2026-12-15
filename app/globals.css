@@ -1949,6 +1949,12 @@ html.js .reveal.is-in {
   font-weight: 700;
   color: var(--cy);
 }
+.route-symbol img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(79, 141, 255, 0.35));
+}
 .route-symbol svg {
   width: 24px;
   height: 24px;
