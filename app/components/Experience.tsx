@@ -35,7 +35,7 @@ const route = ["Analizar", "Modelar", "Construir", "Validar"];
 export default function Experience() {
   return (
     <section className="section experience" id="experiencia" data-hue="1" aria-labelledby="experience-title">
-      <header className="section-head" id="perfil">
+      <header className="section-head section-head-center" id="perfil">
         <p className="section-label">
           <span>03</span> Experiencia
         </p>
@@ -70,40 +70,46 @@ export default function Experience() {
 
       <div className="xp-grid">
         <Reveal>
-          <Tilt as="article" className="xp-card xp-education" max={5}>
+          <Tilt as="article" className="xp-card xp-education" max={4}>
+            <span className="xp-beam" aria-hidden="true" />
             <span className="xp-glow" aria-hidden="true" />
-            <header>
+            <span className="xp-index" aria-hidden="true">01</span>
+            <header className="xp-head">
               <p>Formación técnica</p>
               <span>En evolución continua</span>
             </header>
-            <h3>Desarrollo de Aplicaciones Web</h3>
-            <p className="xp-source">UOC · Formación online oficial</p>
+            <div className="xp-titles">
+              <h3>Desarrollo de Aplicaciones Web</h3>
+              <p className="xp-source">UOC · Formación online oficial</p>
+            </div>
             <p className="xp-text">
               Programación, bases de datos, sistemas y desarrollo frontend y backend mediante
               proyectos colaborativos orientados a producto.
             </p>
-            <div className="xp-uoc">
-              <img
-                src={assetPath("/uoc-logo-user.png")}
-                alt="Universitat Oberta de Catalunya"
-                width="372"
-                height="216"
-                loading="lazy"
-                decoding="async"
-              />
-              <p>
-                <span>Del código al producto digital</span>
-                <strong>DAW</strong>
+            <div className="xp-visual xp-credential">
+              <div className="xp-uoc">
+                <img
+                  src={assetPath("/uoc-logo-user.png")}
+                  alt="Universitat Oberta de Catalunya"
+                  width="372"
+                  height="216"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <p>
+                  <span>Del código al producto digital</span>
+                  <strong>DAW</strong>
+                </p>
+              </div>
+              <p className="xp-tags xp-tags-edu">
+                <span>Programación</span>
+                <span>Bases de datos</span>
+                <span>Sistemas</span>
+                <span>Frontend</span>
+                <span>Backend</span>
               </p>
             </div>
-            <p className="xp-tags xp-tags-edu">
-              <span>Programación</span>
-              <span>Bases de datos</span>
-              <span>Sistemas</span>
-              <span>Frontend</span>
-              <span>Backend</span>
-            </p>
-            <ol className="xp-route" aria-label="Método de trabajo">
+            <ol className="xp-foot xp-route" aria-label="Método de trabajo">
               {route.map((step, i) => (
                 <li key={step} style={{ ["--i" as string]: i }}>
                   <b>{String(i + 1).padStart(2, "0")}</b>
@@ -115,42 +121,48 @@ export default function Experience() {
         </Reveal>
 
         <Reveal delay={120}>
-          <Tilt as="article" className="xp-card xp-ai" max={5}>
+          <Tilt as="article" className="xp-card xp-ai" max={4}>
+            <span className="xp-beam" aria-hidden="true" />
             <span className="xp-glow" aria-hidden="true" />
-            <header>
+            <span className="xp-index" aria-hidden="true">02</span>
+            <header className="xp-head">
               <p>Inteligencia aplicada</p>
               <span>2 años de exploración</span>
             </header>
-            <h3>IA, agentes y creación multimodal</h3>
+            <div className="xp-titles">
+              <h3>IA, agentes y creación multimodal</h3>
+            </div>
             <p className="xp-text">
               Integro modelos generativos, agentes de desarrollo y herramientas creativas en flujos
               reales: análisis, programación, automatización, contenido audiovisual y prototipado
               acelerado.
             </p>
-            <div className="ai-orbit" aria-label="Herramientas de inteligencia artificial">
-              <div className="ai-core" aria-hidden="true">
-                <img src={assetPath("/experience/ai-core.webp")} alt="" width="700" height="700" loading="lazy" decoding="async" />
+            <div className="xp-visual">
+              <div className="ai-orbit" aria-label="Herramientas de inteligencia artificial">
+                <div className="ai-core" aria-hidden="true">
+                  <img src={assetPath("/experience/ai-core.webp")} alt="" width="700" height="700" loading="lazy" decoding="async" />
+                </div>
+                <ul>
+                  {aiTools.map((tool, i) => (
+                    <li key={tool.name} style={{ ["--i" as string]: i, ["--n" as string]: aiTools.length }}>
+                      <span className="ai-node">
+                        <img
+                          className={tool.mono ? "is-mono" : undefined}
+                          src={tool.logo}
+                          alt=""
+                          width="40"
+                          height="40"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <em>{tool.name}</em>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul>
-                {aiTools.map((tool, i) => (
-                  <li key={tool.name} style={{ ["--i" as string]: i, ["--n" as string]: aiTools.length }}>
-                    <span className="ai-node">
-                      <img
-                        className={tool.mono ? "is-mono" : undefined}
-                        src={tool.logo}
-                        alt=""
-                        width="40"
-                        height="40"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <em>{tool.name}</em>
-                    </span>
-                  </li>
-                ))}
-              </ul>
             </div>
-            <p className="xp-tags">
+            <p className="xp-foot xp-tags xp-tags-ai">
               <span>Prompting estratégico</span>
               <span>Orquestación de agentes</span>
               <span>Flujos multimodales</span>
@@ -159,27 +171,33 @@ export default function Experience() {
         </Reveal>
 
         <Reveal delay={240}>
-          <Tilt as="article" className="xp-card xp-career" max={5}>
+          <Tilt as="article" className="xp-card xp-career" max={4}>
+            <span className="xp-beam" aria-hidden="true" />
             <span className="xp-glow" aria-hidden="true" />
-            <header>
+            <span className="xp-index" aria-hidden="true">03</span>
+            <header className="xp-head">
               <p>Trayectoria profesional</p>
               <span>Aptitudes</span>
             </header>
-            <h3>Gestión, operaciones y atención al cliente</h3>
+            <div className="xp-titles">
+              <h3>Gestión, operaciones y atención al cliente</h3>
+            </div>
             <p className="xp-text">
               Más de siete años en entornos administrativos y operativos me han enseñado a ordenar
               procesos, anticipar necesidades y convertir incidencias en soluciones claras.
             </p>
-            <ul className="xp-skills" aria-label="Aptitudes profesionales">
-              {strengths.map((s, i) => (
-                <li key={s.area} style={{ ["--i" as string]: i }}>
-                  <span>{s.area}</span>
-                  <i aria-hidden="true" />
-                  <strong>{s.value}</strong>
-                </li>
-              ))}
-            </ul>
-            <div className="xp-note">
+            <div className="xp-visual">
+              <ul className="xp-skills" aria-label="Aptitudes profesionales">
+                {strengths.map((s, i) => (
+                  <li key={s.area} style={{ ["--i" as string]: i }}>
+                    <span>{s.area}</span>
+                    <i aria-hidden="true" />
+                    <strong>{s.value}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="xp-foot xp-note">
               <span>Valor diferencial</span>
               <strong>Tecnología con visión de negocio</strong>
             </div>

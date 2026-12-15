@@ -128,7 +128,7 @@ export default function Projects() {
 
   return (
     <section className="section projects" id="proyectos" data-hue="0.35" aria-labelledby="projects-title">
-      <header className="section-head">
+      <header className="section-head section-head-center">
         <p className="section-label">
           <span>02</span> Proyectos
         </p>

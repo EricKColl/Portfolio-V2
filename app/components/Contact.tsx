@@ -213,7 +213,6 @@ export default function Contact() {
         <a href="tel:+34621033302" aria-label="Llamar al 621 033 302" tabIndex={phoneVisible ? 0 : -1}>
           <span>621</span><i>·</i><span>033</span><i>·</i><span>302</span>
         </a>
-        <p>Pulsa el número para iniciar una llamada.</p>
       </div>
     </section>
   );

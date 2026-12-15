@@ -65,11 +65,6 @@ export default function Hero() {
     <section className="hero" id="inicio" data-hue="0" aria-labelledby="hero-title">
       <div className="hero-grid">
         <div className="hero-copy" id="contenido">
-          <p className="eyebrow">
-            <span className="pulse-dot" aria-hidden="true" />
-            Full-Stack Developer · En formación · Girona
-          </p>
-
           <h1 id="hero-title">
             <Decode as="span" className="hero-thesis" text="No compito por encajar en el mercado." />
             <Decode
@@ -117,36 +112,36 @@ export default function Hero() {
         </div>
 
         <div className="hero-visual">
-          <Tilt className="portrait-card" max={12}>
-            <span className="portrait-ring" aria-hidden="true" />
-            <span className="portrait-ring portrait-ring-2" aria-hidden="true" />
-            <div className="portrait-frame">
-              <img
-                src={assetPath("/erick-coll-rodriguez.webp")}
-                alt="Retrato profesional de Erick Coll Rodríguez"
-                width="532"
-                height="756"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <span className="portrait-scan" aria-hidden="true" />
-              <span className="portrait-glare" aria-hidden="true" />
+          <div className="portrait-stage">
+            <span className="portrait-aura" aria-hidden="true" />
+            <span className="portrait-halo portrait-halo-1" aria-hidden="true"><i /></span>
+            <span className="portrait-halo portrait-halo-2" aria-hidden="true"><i /></span>
+            <Tilt className="portrait-card" max={10}>
+              <span className="portrait-ring" aria-hidden="true" />
+              <div className="portrait-frame">
+                <img
+                  src={assetPath("/erick-coll-rodriguez.webp")}
+                  alt="Retrato profesional de Erick Coll Rodríguez"
+                  width="532"
+                  height="756"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <span className="portrait-grade" aria-hidden="true" />
+                <span className="portrait-sheen" aria-hidden="true" />
+                <span className="portrait-glare" aria-hidden="true" />
+              </div>
+              <ul className="orbit-chips" aria-hidden="true">
+                <li style={{ ["--i" as string]: 0 }}>React</li>
+                <li style={{ ["--i" as string]: 1 }}>Node.js</li>
+                <li style={{ ["--i" as string]: 2 }}>IA</li>
+                <li style={{ ["--i" as string]: 3 }}>Java</li>
+              </ul>
+            </Tilt>
+            <div className="portrait-reflection" aria-hidden="true">
+              <img src={assetPath("/erick-coll-rodriguez.webp")} alt="" width="532" height="756" decoding="async" />
             </div>
-            <span className="corner corner-tl" aria-hidden="true" />
-            <span className="corner corner-tr" aria-hidden="true" />
-            <span className="corner corner-bl" aria-hidden="true" />
-            <span className="corner corner-br" aria-hidden="true" />
-            <p className="portrait-tag" aria-hidden="true">
-              <span>ERICK.COLL</span>
-              <span>v2.0 · ONLINE</span>
-            </p>
-            <ul className="orbit-chips" aria-hidden="true">
-              <li style={{ ["--i" as string]: 0 }}>React</li>
-              <li style={{ ["--i" as string]: 1 }}>Node.js</li>
-              <li style={{ ["--i" as string]: 2 }}>IA</li>
-              <li style={{ ["--i" as string]: 3 }}>Java</li>
-            </ul>
-          </Tilt>
+          </div>
         </div>
       </div>
 
