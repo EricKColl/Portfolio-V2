@@ -40,7 +40,7 @@ Los casos de estudio por fases (**Forja**, **HotelScout**, JobConnect, ReparaYa,
 app/
   page.tsx · layout.tsx · globals.css   Composición, metadatos y sistema de diseño
   case-study.css                        Estilos del visor de casos (extraídos de la v1)
-  lib/projects.ts                       Datos de los 6 proyectos y sus fases
+  lib/projects.ts                       Datos de los 8 proyectos y sus fases
   components/
     Header · Hero · TechMarquee · Projects · Experience · Stack · Contact
     CaseStudyModal.tsx                  Visor de fases en iframe
