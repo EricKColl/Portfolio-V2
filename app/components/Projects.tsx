@@ -13,6 +13,8 @@ import Tilt from "./fx/Tilt";
 const ACCENTS: Record<Project["accent"], string> = {
   ember: "#ff7a3d",
   cyan: "#22e5ff",
+  orange: "#ff9a2e",
+  crimson: "#ff5a6e",
   blue: "#4f8dff",
   gold: "#f5c451",
   violet: "#a78bfa",
@@ -138,7 +140,7 @@ export default function Projects() {
           <Decode as="span" text="Impacto que permanece." delay={500} className="text-gradient" />
         </h2>
         <p className="section-lead">
-          Seis proyectos donde arquitectura, backend, datos y experiencia de usuario convergen.
+          Ocho proyectos donde arquitectura, backend, datos y experiencia de usuario convergen.
           Cada uno se abre como un caso de estudio por fases.
         </p>
       </header>
