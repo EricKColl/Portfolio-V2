@@ -54,7 +54,7 @@ function RotatingRole() {
 }
 
 const stats = [
-  { value: 6, suffix: "", label: "Proyectos completos" },
+  { value: 8, suffix: "", label: "Proyectos completos" },
   { value: 255, suffix: "", label: "Pruebas automáticas" },
   { value: 2, suffix: " años", label: "Con IA aplicada" },
   { value: 7, suffix: "+", label: "Años en operaciones" },

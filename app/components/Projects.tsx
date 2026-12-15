@@ -138,7 +138,7 @@ export default function Projects() {
           <Decode as="span" text="Impacto que permanece." delay={500} className="text-gradient" />
         </h2>
         <p className="section-lead">
-          Seis proyectos donde arquitectura, backend, datos y experiencia de usuario convergen.
+          Ocho proyectos donde arquitectura, backend, datos y experiencia de usuario convergen.
           Cada uno se abre como un caso de estudio por fases.
         </p>
       </header>
